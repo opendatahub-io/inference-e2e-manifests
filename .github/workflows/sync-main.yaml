@@ -1,7 +1,7 @@
 name: Sync EA branch from main
 
 # Runs when a PR is merged to main. Keeps the EA branch in sync
-# so that `--setup <version>-ea2` always has the latest manifests.
+# so that `--setup <version>-ea1` always has the latest manifests.
 # To change the target EA branch, update EA_BRANCH below.
 
 on:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 env:
-  EA_BRANCH: 3.6-GA
+  EA_BRANCH: 3.7-ea1
 
 jobs:
   sync:

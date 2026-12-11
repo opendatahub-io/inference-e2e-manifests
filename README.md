@@ -33,7 +33,7 @@ main                  ← always points to the latest GA release
 
 **Rules:**
 1. `main` is the source of truth. All feature branches PR into `main`.
-2. The active release branch is auto-synced from `main` on every merge (see `.github/workflows/sync-main.yaml`). The `EA_BRANCH` field selects the branch; it currently points to `3.6-GA`.
+2. The active release branch is auto-synced from `main` on every merge (see `.github/workflows/sync-main.yaml`). The `EA_BRANCH` field selects the branch; it currently points to `3.7-ea1`.
 3. EA branches (`<version>-ea1`, `<version>-ea2`) are frozen once the next milestone is cut. Do not push to them after freeze.
 4. To backport a fix to an older GA, cherry-pick from `main` into the target `<version>-GA` branch.
 5. Delete feature branches after merge.
@@ -42,8 +42,9 @@ main                  ← always points to the latest GA release
 
 | Branch | Version | Pull Secret | API | Status |
 |--------|---------|-------------|-----|--------|
-| `main` | RHAIIS 3.6 (latest) | `rhai-pull-secret` | `v1alpha2` | Active — PRs merge here |
-| `3.6-GA` | RHAIIS 3.6 GA | `rhai-pull-secret` | `v1alpha2` | Auto-synced from main |
+| `main` | RHAIIS 3.7 (in development) | `rhai-pull-secret` | `v1alpha2` | Active — PRs merge here |
+| `3.7-ea1` | RHAIIS 3.7 EA1 | `rhai-pull-secret` | `v1alpha2` | Auto-synced from main |
+| `3.6-GA` | RHAIIS 3.6 GA | `rhai-pull-secret` | `v1alpha2` | Frozen — cherry-pick backports only |
 | `3.6-ea1` | RHAIIS 3.6 EA1 | `rhai-pull-secret` | `v1alpha2` | Frozen |
 
 ### CI Integration
@@ -52,8 +53,8 @@ The e2e test suite uses `--setup <branch>` to clone manifests from this repo:
 
 ```bash
 uv run llm-d-e2e --setup main          # latest manifests
+uv run llm-d-e2e --setup 3.7-ea1       # EA-pinned manifests (current milestone)
 uv run llm-d-e2e --setup 3.6-GA        # GA-pinned manifests
-uv run llm-d-e2e --setup 3.6-ea1       # EA-pinned manifests
 ```
 
 When cutting a new release (e.g., 3.7):
